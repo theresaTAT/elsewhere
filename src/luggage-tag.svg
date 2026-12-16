@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="270" viewBox="35 0 375 270" fill="none">
+<defs>
+ <linearGradient id="top" x1="20" y1="0" x2="197" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#f9f1fb"/><stop offset=".29" stop-color="#ede2f3"/><stop offset=".74" stop-color="#ded0df"/><stop offset="1" stop-color="#c5b2ca"/></linearGradient>
+ <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#e7d8ed"/><stop offset=".54" stop-color="#bba9bf"/><stop offset="1" stop-color="#a490b1"/></linearGradient>
+ <linearGradient id="loop" x1="188" y1="134" x2="318" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#b27318"/><stop offset=".18" stop-color="#ffd765"/><stop offset=".43" stop-color="#ffeab0"/><stop offset=".64" stop-color="#ffc74d"/><stop offset=".84" stop-color="#f6ad37"/><stop offset="1" stop-color="#fff5c3"/></linearGradient>
+ <linearGradient id="back" x1="211" y1="68" x2="297" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#ffebae"/><stop offset=".43" stop-color="#ffce74"/><stop offset=".77" stop-color="#c17d32"/><stop offset=".99" stop-color="#ffe0a2"/></linearGradient>
+ <linearGradient id="small" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5c6"/><stop offset="1" stop-color="#f3b348"/></linearGradient>
+ <radialGradient id="ground"><stop stop-color="#775c66" stop-opacity=".35"/><stop offset="1" stop-color="#866e73" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-50%" width="180%" height="235%"><feGaussianBlur stdDeviation="5.6"/></filter>
+</defs>
+<ellipse cx="227" cy="234" rx="143" ry="23" fill="url(#ground)" transform="rotate(-7 227 234)"/>
+<path d="M228 129C254 123 295 98 297 64c1-16-9-24-19-26l10-17c24 5 38 25 35 46-5 38-41 74-82 89z" fill="url(#back)"/>
+<g transform="translate(85 175) rotate(-23) skewX(8)">
+ <path d="M11 20Q11 10 24 10H155l27 21v53l-27 21H24q-13 0-13-12z" fill="#806b82" opacity=".28" filter="url(#shadow)" transform="translate(3 9)"/>
+ <path d="M1 13Q1 1 14 1h143l32 24v59l-31 22H14Q1 106 1 94z" fill="url(#edge)" transform="translate(1 5)"/>
+ <path d="M1 13Q1 1 14 1h142l31 23v56l-30 23H14Q1 103 1 91z" fill="url(#top)" stroke="#fffaee" stroke-width="1.5"/>
+ <path d="M10 15q0-5 6-5h137l24 18v48l-24 18H16q-6 0-6-5z" fill="none" stroke="#fff9f3" stroke-opacity=".65"/>
+ <g fill="#4d4156" font-family="Helvetica,Arial,sans-serif"><text x="21" y="33" font-size="8" letter-spacing="2.1">ELSEWHERE</text><text x="18" y="69" font-size="41" font-weight="600" letter-spacing="-2.3">STO</text></g>
+ <path d="M23 77v9m4-9v9m3-9v9m6-9v9m3-9v9m5-9v9m3-9v9m6-9v9m4-9v9m3-9v9m6-9v9m5-9v9m3-9v9m5-9v9" stroke="#736477" stroke-width="1.9"/>
+ <path d="M127 9v85" stroke="#aea0b1" stroke-dasharray="2 4"/><circle cx="158" cy="50" r="13" fill="#ab9368"/><circle cx="158" cy="49" r="12" fill="#f3d996" stroke="#fff2bb"/><circle cx="158" cy="49" r="7" fill="#796654"/>
+</g>
+<path d="M244 151c-13 5-24-2-29-12-10-25 3-73 29-101 20-21 45-27 63-17 13 7 18 19 18 30-7-12-17-16-26-16-21 0-39 24-48 43-12 24-17 49-11 60 2 4 5 6 9 6z" fill="url(#loop)" stroke="#ffe0a6" stroke-width="1"/>
+<path d="M218 138c-9-26 7-72 29-94 18-21 44-32 62-18" fill="none" stroke="#fff5ca" stroke-opacity=".78" stroke-width="2"/>
+<path d="M308 26c11 5 16 15 17 25-8-12-17-16-26-16-12 0-23 7-31 15 9-16 25-30 40-24z" fill="#fff1b8" opacity=".46"/>
+<g transform="translate(322 194) rotate(12)"><path d="M-21-9 0-20 21-9 0 3z" fill="#fff1c8"/><path d="M-21-9 0 3v23l-21-13z" fill="#f8c56d"/><path d="M21-9 0 3v23l21-12z" fill="#dba85e"/></g>
+</svg>

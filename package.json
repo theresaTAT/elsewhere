@@ -1,0 +1,15 @@
+{
+  "name": "elsewhere-fieldbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first exchange and packing planner",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "phone": "node server.cjs --phone"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
