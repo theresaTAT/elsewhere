@@ -57,7 +57,7 @@ function backpackPage() {
   const sections = backpackSections.map(([title, items]) => {
     const count = items.filter(([id]) => packed.has(id)).length;
     const rows = items.map(([id, name]) =>
-      `<label class="kitRow"><input type="checkbox" value="${id}" data-change="backpackPacked" ${packed.has(id) ? 'checked' : ''}><span>${e(name)}</span></label>`
+      `<div class="tripPlace"><label class="kitRow"><input type="checkbox" value="${id}" data-change="backpackPacked" ${packed.has(id) ? 'checked' : ''}><span>${e(name)}</span></label><button type="button" class="packLocation" ${act('backpackSpot',id)}>${e(S.prefs.backpackSpots?.[id]||'放邊度')}</button></div>`
     ).join('');
     return `<section>${section(title, badge(count + ' / ' + items.length))}<div class="simpleList">${rows}</div></section>`;
   }).join('');
@@ -84,4 +84,12 @@ changes.backpackPacked = async input => {
     input.checked = !checked;
     throw error;
   }
+};
+
+actions.backpackSpot=id=>{
+  const row=backpackSections.flatMap(([,items])=>items).find(([key])=>key===id);
+  dialog(row[1],field('spot','放邊度',S.prefs.backpackSpots?.[id]||'','text','maxlength="80" placeholder="例如背囊前袋"'),f=>change(s=>{
+    s.prefs.backpackSpots??={};
+    s.prefs.backpackSpots[id]=pick('spot',f);
+  }),'儲存位置');
 };

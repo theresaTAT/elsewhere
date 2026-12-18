@@ -8,7 +8,7 @@ return pagehead(photo?'CAMERA JOURNAL':'EXCHANGE FIELD NOTES',photo?'旅拍與�
 views.life=()=>plansView(false);views.photo=()=>plansView(true);
 actions.morePlans=()=>{V[V.page+'Count']=(V[V.page+'Count']||6)+6;draw()};changes.planFilter=t=>{V[V.page]=t.value;V[V.page+'Count']=6;draw()};changes.planTrip=t=>{V[V.page+'Trip']=t.value;V[V.page+'Count']=6;draw()};
 actions.cameraGear=()=>dialog('器材與收納位置',S.items.filter(i=>i.group==='camera').map(i=>`<div class="itemrow"><div class="grow"><b>${e(i.name)}</b><small>${e(i.alloc.map(a=>bag(a.bag).name).join('、')||'未分袋')}</small></div>${btn('item','查看',i.id)}</div>`).join(''));
-actions.dormStock=()=>{let bags=S.bags.filter(b=>b.type==='宿舍');dialog('宿舍現有物品',bags.map((b,k)=>bagCard(b,k)).join('')||empty('請在行李工作台新增宿舍位置。'))};
+actions.dormStock=()=>{let bags=S.bags.filter(b=>b.type==='宿舍');dialog('宿舍現有物品',bags.map(luggageRow).join('')||empty('請在行李工作台新增宿舍位置。'))};
 actions.refOne=id=>{let src=ref(id)||EW_FIELD.sources.find(x=>id==='emergency'&&/112/.test(x.title+x.note));if(src)dialog('資料卡',srcCard(src));else toast('可到「資料與設定」查閱來源')};
 actions.lifeNew=()=>planForm(null,false);actions.photoNew=()=>planForm(null,true);actions.journalNew=()=>planForm(null,true,'旅拍日記');
 actions.planEdit=id=>{let p=S.plans.find(p=>p.id===id);if(p)planForm(p,isPhoto(p))};

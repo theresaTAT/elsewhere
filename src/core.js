@@ -19,7 +19,7 @@ globalThis.EW = (()=>{
  let plans=[...field.tasks,...field.photoPrompts].map(r=>({...r,done:false,date:'',trip:'',photo:'',items:[],stage:'構思',backup1:false,backup2:false}));
  const planLinks={'key-slot':'kthkeys passport','vanadis-id':'vanadis','ferry-route':'tickets kthkeys','first-night':'underpants traveltowel wallcharger','bedding':'bedlinen towelhome','washbag':'frakta','linen-compare':'bedlinen','backup-verify':'datacable pocket4','camera-test':'pocket4'};
  for(const p of plans)p.items=(planLinks[p.id]||'').split(' ').filter(id=>items.some(i=>i.id===id));
- return {version:1,items,bags:bagIds.map((id,k)=>({id,name:['旅行背囊','貼身小袋','手提行李','寄艙行李箱','Vanadis 寄存箱','Lappis 宿舍'][k],type:bagTypes[k],limit:null,tare:null})),trips:[],sets,plans,expenses:[],budgets:[],prefs:{theme:'auto',base:'HKD',currencies:['HKD','SEK','EUR'],arrival:'',storage:'已預約・入閘未確認',housing:'KTH Lappkärrsberget',storageName:'Shurgard Stockholm Vanadis',target:40,cold:5,washCycle:3,noWash:7},lastBackup:''};
+ return {version:1,items,bags:bagIds.map((id,k)=>({id,name:['旅行背囊','貼身小袋','手提行李','行李箱 A','行李箱 B','Lappis 宿舍'][k],type:id==="store"?"寄艙行李":bagTypes[k],limit:null,tare:null})),trips:[],sets,plans,expenses:[],budgets:[],prefs:{theme:'auto',base:'HKD',currencies:['HKD','SEK','EUR'],arrival:'',storage:'已預約・入閘未確認',housing:'KTH Lappkärrsberget',storageName:'Shurgard Stockholm Vanadis',target:40,cold:5,washCycle:3,noWash:7},lastBackup:''};
  }
  const tag=(i,k)=>(i.tags||'').split(/\s+/).includes(k);
  const allocated=i=>i.alloc.reduce((n,a)=>n+a.qty,0);
@@ -31,7 +31,7 @@ globalThis.EW = (()=>{
  return {g,grams,unknown,estimated,q,p,remaining,tareUnknown:b?.tare==null};
  }
  /* Replace one allocation. All other allocations are preserved. */
- function assign(i,bag,qty,p=0){req(whole(qty)&&whole(p)&&p<=qty,'已執數量不能超過分配數量');let rest=i.alloc.filter(a=>a.bag!==bag);req(rest.reduce((n,a)=>n+a.qty,0)+qty<=i.qty,'分配數量超出總數，請先移動原有分配');i.alloc=qty?[...rest,{bag,qty,packed:p}]:rest}
+ function assign(i,bag,qty,p=0){req(whole(qty)&&whole(p)&&p<=qty,'已執數量不能超過分配數量');let rest=i.alloc.filter(a=>a.bag!==bag);req(rest.reduce((n,a)=>n+a.qty,0)+qty<=i.qty,'分配數量超出總數，請先移動原有分配');i.alloc=qty?[...rest,{...i.alloc.find(a=>a.bag===bag),bag,qty,packed:p}]:rest}
  function move(i,from,to,qty){req(pos(qty)&&from!==to,'請選不同位置及有效數量');const next=copy(i);let a=next.alloc.find(x=>x.bag===from),b=next.alloc.find(x=>x.bag===to);
  req(qty<=(from?(a?.qty||0):i.qty-allocated(next)),'來源數量不足');const carried=from?Math.min(qty,a.packed):0;
  if(from)assign(next,from,a.qty-qty,a.packed-carried);if(to)assign(next,to,(b?.qty||0)+qty,(b?.packed||0)+carried);i.alloc=next.alloc}
@@ -65,16 +65,29 @@ globalThis.EW = (()=>{
  req(bIds.length>0&&s.bags.every(b=>str(b.name,140)&&bagTypes.includes(b.type)&&optnum(b.limit)&&optnum(b.tare)),'行李設定無效');
  for(const i of s.items){req(str(i.name,200)&&i.name.trim()&&pos(i.qty)&&optnum(i.g)&&Array.isArray(i.alloc)&&Array.isArray(i.offers)&&optnum(i.cost)&&image(i.photo)&&groups.includes(i.group)&&choices.includes(i.decision),'物品數量、重量或分類無效');
  for(const k of ['cat','sub','tags','note','basis','priority','season','dimensions','own','buy','source','confidence','currency','costType'])req(str(i[k]),'物品欄位不完整');req(i.detail&&typeof i.detail==='object'&&!Array.isArray(i.detail)&&Object.values(i.detail).every(v=>str(v)),'產品資料不正確');
- req(new Set(i.alloc.map(a=>a.bag)).size===i.alloc.length&&i.alloc.every(a=>bIds.includes(a.bag)&&pos(a.qty)&&whole(a.packed)&&a.packed<=a.qty)&&allocated(i)<=i.qty,'分袋資料無效');for(const o of i.offers)req(str(o.shop)&&num(o.amount)&&str(o.cur)&&str(o.url)&&str(o.date)&&str(o.stock),'報價無效')}
+ req(new Set(i.alloc.map(a=>a.bag)).size===i.alloc.length&&i.alloc.every(a=>(a.pocket===undefined||str(a.pocket,60))&&bIds.includes(a.bag)&&pos(a.qty)&&whole(a.packed)&&a.packed<=a.qty)&&allocated(i)<=i.qty,'分袋資料無效');for(const o of i.offers)req(str(o.shop)&&num(o.amount)&&str(o.cur)&&str(o.url)&&str(o.date)&&str(o.stock),'報價無效')}
  for(const t of s.trips){req(['stay','beauty','camera'].every(k=>str(t[k]))&&['minTemp','maxTemp'].every(k=>t[k]===null||Number.isFinite(t[k]))&&(!t.omitted||(Array.isArray(t.omitted)&&t.omitted.every(k=>str(k))))&&typeof t.laundry==='boolean'&&typeof t.comfort==='boolean','旅程條件無效');req(str(t.name)&&pos(t.days)&&Array.isArray(t.rows)&&Array.isArray(t.unmet)&&t.unmet.every(k=>str(k))&&Array.isArray(t.activities)&&Array.isArray(t.bags)&&t.bags.every(id=>bIds.includes(id))&&optnum(t.limit)&&t.rows.every(r=>iIds.has(r.id)&&pos(r.qty)&&typeof r.done==='boolean'&&Array.isArray(r.why)&&r.why.every(k=>str(k)))&&new Set(t.rows.map(r=>r.id)).size===t.rows.length,'旅程資料無效')}
  for(const x of [...s.sets,...s.plans])req(Array.isArray(x.items)&&x.items.every(id=>iIds.has(id))&&str(x.type)&&str(x.note),'組合或筆記連結無效');
  for(const x of s.sets)req(str(x.name),'組合名稱無效');for(const p of s.plans)req((p.steps===undefined||(Array.isArray(p.steps)&&p.steps.every(x=>x&&str(x.text)&&typeof x.done==='boolean')))&&typeof p.backup1==='boolean'&&typeof p.backup2==='boolean'&&str(p.title)&&str(p.phase)&&str(p.date)&&str(p.trip)&&(!p.trip||tIds.has(p.trip))&&image(p.photo)&&typeof p.done==='boolean','手記資料無效');
  for(const e of s.expenses)req(num(e.amount)&&num(e.rate)&&e.rate>0&&str(e.date)&&str(e.name)&&str(e.currency)&&str(e.cat)&&str(e.trip)&&(!e.trip||tIds.has(e.trip))&&str(e.rateDate),'交易內容無效');for(const b of s.budgets)req(num(b.amount)&&str(b.cat)&&str(b.trip)&&(!b.trip||tIds.has(b.trip)),'預算無效');
  req(s.prefs&&['auto','dark','light'].includes(s.prefs.theme)&&Array.isArray(s.prefs.currencies)&&s.prefs.currencies.length>0&&s.prefs.currencies.every(c=>/^[A-Z]{3}$/.test(c))&&s.prefs.currencies.includes(s.prefs.base)&&str(s.prefs.storage)&&str(s.prefs.housing)&&str(s.prefs.storageName)&&optnum(s.prefs.target)&&str(s.prefs.arrival)&&Number.isFinite(s.prefs.cold)&&s.prefs.cold>=-50&&s.prefs.cold<=35&&pos(s.prefs.washCycle)&&s.prefs.washCycle<=30&&pos(s.prefs.noWash)&&s.prefs.noWash<=60,'偏好設定無效');
+ for(const key of ['pins','dismissed'])req(s.prefs[key]===undefined||Array.isArray(s.prefs[key])&&s.prefs[key].every(x=>typeof x==='string'),'清單偏好格式無效');
+ const spots=s.prefs.backpackSpots;
+ req(spots===undefined||spots&&typeof spots==='object'&&!Array.isArray(spots)&&Object.values(spots).every(x=>str(x,80)),'背囊位置格式無效');
  const packed=s.prefs.finlandGermanyChecked;
  req(packed===undefined||(Array.isArray(packed)&&packed.length<=200&&packed.every(id=>typeof id==='string'&&/^[a-z0-9-]{1,60}$/.test(id))),'背囊清單格式無效');
  return s;
  }
- const serialize=s=>JSON.stringify(validate(s)),restore=json=>validate(JSON.parse(json,(k,v)=>{req(!['__proto__','constructor','prototype'].includes(k),'備份含有不適用的欄位');return v}));
+ function upgrade(s){
+   for(const b of s.bags){
+     if(b.id==='checked'&&b.name==='寄艙行李箱')b.name='行李箱 A';
+     if(b.id==='store'&&b.type==='寄存箱'){
+       if(b.name==='Vanadis 寄存箱')b.name='行李箱 B';
+       b.type='寄艙行李';
+     }
+   }
+   return s;
+ }
+ const serialize=s=>JSON.stringify(validate(s)),restore=json=>upgrade(validate(JSON.parse(json,(k,v)=>{req(!['__proto__','constructor','prototype'].includes(k),'備份含有不適用的欄位');return v})));
  return {uid,copy,item,fresh,bagTypes,bagIds,choices,groups,tag,allocated,packed,bagStats,assign,move,audit,duplicates,generate,tripMass,drop,validate,serialize,restore};
 })();
